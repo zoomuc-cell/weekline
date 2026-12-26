@@ -1,6 +1,6 @@
 /* WEEKLINE offline cache. Bump VERSION on every release so phones pick up the new build. */
-const VERSION = 'weekline-2026-11-05-1';
-const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'en/', 'en/privacy.html', 'en/manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const VERSION = 'weekline-2026-12-26-1';
+const SHELL = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'en/', 'en/privacy.html', 'en/manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'fonts/pen.woff2', 'fonts/print-500.woff2', 'fonts/print-700.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -14,7 +14,7 @@ const A = path.join(__dirname, '..', 'ios', 'App', 'App', 'Assets.xcassets');
     execFileSync('convert', [out, '-alpha', 'off', out]);
   };
   await shot(1024, svg, path.join(A, 'AppIcon.appiconset', 'AppIcon-512@2x.png'));
-  const splash = `<div style="width:100%;height:100%;background:#F5F3EC;display:grid;place-items:center"><div style="width:420px;height:420px;border-radius:96px;overflow:hidden">${svg}</div></div>`;
+  const splash = `<div style="width:100%;height:100%;background:#1E4B3C;display:grid;place-items:center"><div style="width:420px;height:420px;border-radius:96px;overflow:hidden">${svg}</div></div>`;
   for (const f of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png'])
     await shot(2732, splash, path.join(A, 'Splash.imageset', f));
   await b.close(); console.log('assets ok');

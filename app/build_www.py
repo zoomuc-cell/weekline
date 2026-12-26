@@ -130,7 +130,7 @@ NATIVE = r'''
 
 CSS = '''/* phone app: keep content clear of the notch / status bar */
 body{padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--cover);z-index:60}
 </style>'''
 
 INIT = "\nS.ui.meeting=freshMeeting();applyZoom();render();connect();\n"
@@ -168,6 +168,7 @@ for f in ['privacy.html', 'en/privacy.html']:
     (WWW / f).write_text(rename(t.replace('href="./"', 'href="index.html"')), encoding='utf-8')
 for f in ['icon-192.png', 'apple-touch-icon.png']:
     shutil.copy(DIST / f, WWW / f)
+shutil.copytree(DIST / 'fonts', WWW / 'fonts')  # handwriting and print faces, bundled so they work offline
 for p in sorted(WWW.rglob('*')):
     if p.is_file():
         print(p.relative_to(WWW), p.stat().st_size)

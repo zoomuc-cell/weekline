@@ -4,7 +4,8 @@ const { chromium } = require(require('child_process').execSync('npm root -g').to
 const { execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path');
 const svg = fs.readFileSync(path.join(__dirname, 'icon.svg'), 'utf8');
-const glyph = svg.replace(/<rect [^>]*\/>/, '');           // the mark alone, transparent background
+// the page alone on a transparent background, stretched left so it still runs off the edge of the larger adaptive canvas
+const glyph = svg.replace(/<rect [^>]*\/>/, '').replace('<svg ', '<svg style="overflow:visible" ').replace(/M0 (66H408)/, 'M-400 $1').replace('30 30H0Z', '30 30H-400Z').replace('M0 192H438M0 319H438', 'M-400 192H438M-400 319H438');
 const RES = path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'res');
 const PLAY = path.join(__dirname, '..', 'play');
 const DENS = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
@@ -25,7 +26,7 @@ const DENS = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
     await shot(f, f, `<div style="width:100%;height:100%;display:grid;place-items:center"><div style="width:61%;height:61%">${glyph}</div></div>`, path.join(dir, 'ic_launcher_foreground.png'), false);
   }
   const splash = (w, h) => { const s = Math.round(Math.min(w, h) * 0.3);
-    return `<div style="width:100%;height:100%;background:#F5F3EC;display:grid;place-items:center"><div style="width:${s}px;height:${s}px;border-radius:22%;overflow:hidden">${svg}</div></div>`; };
+    return `<div style="width:100%;height:100%;background:#1E4B3C;display:grid;place-items:center"><div style="width:${s}px;height:${s}px;border-radius:22%;overflow:hidden">${svg}</div></div>`; };
   const SPL = { mdpi: [320, 480], hdpi: [480, 800], xhdpi: [720, 1280], xxhdpi: [960, 1600], xxxhdpi: [1280, 1920] };
   for (const [d, [w, h]] of Object.entries(SPL)) {
     await shot(w, h, splash(w, h), path.join(RES, `drawable-port-${d}`, 'splash.png'));
@@ -35,7 +36,7 @@ const DENS = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 
   // Google Play listing: 512 icon, 1024x500 feature graphic, phone screenshots (1080x2160)
   await shot(512, 512, svg, path.join(PLAY, 'icon-512.png'));
-  await shot(1024, 500, `<div style="width:100%;height:100%;background:#1E5B47;display:flex;align-items:center;gap:56px;padding:0 90px;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#F5F3EC">
+  await shot(1024, 500, `<div style="width:100%;height:100%;background:#1E4B3C;display:flex;align-items:center;gap:56px;padding:0 90px;box-sizing:border-box;font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#F5F3EC">
       <div style="width:240px;height:240px;flex:none;border-radius:54px;overflow:hidden;box-shadow:0 0 0 6px #A9C9B8">${svg}</div>
       <div><div style="font-size:64px;font-weight:800;letter-spacing:1px;line-height:1.1">Agenda to Action</div>
       <div style="font-size:38px;margin-top:14px;opacity:.9">목표·미팅 플래너</div></div></div>`, path.join(PLAY, 'feature-1024x500.png'));

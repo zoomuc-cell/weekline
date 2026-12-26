@@ -12,8 +12,8 @@ App Store Connect › 앱 › (기존 WEEKLINE 앱) › **배포** 탭 › iOS �
 | 순서 | 한국어 | 영어(English) 현지화 |
 |---|---|---|
 | 1 | `iphone69-ko-1.png` (오늘) | `iphone69-en-1.png` |
-| 2 | `iphone69-ko-2.png` (이번 주 큰 돌) | (한국어 2·3번을 같이 써도 됩니다) |
-| 3 | `iphone69-ko-3.png` (일정) | |
+| 2 | `iphone69-ko-2.png` (이번 주) | (한국어 2·3번을 같이 써도 됩니다) |
+| 3 | `iphone69-ko-3.png` (달력) | |
 
 ## 한국어 (기본 언어)
 
